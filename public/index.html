@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ALT-F4 | Project 2 — Exoplanet Classification</title>
+  <style>
+    :root {
+      font-family: Inter, system-ui, sans-serif;
+      color: #172033;
+      background: #f5f7fb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    header {
+      background: #111b33;
+      color: white;
+      padding: 46px 7vw;
+    }
+
+    header p {
+      max-width: 760px;
+      color: #d4dbea;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 30px auto;
+      padding: 0 22px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin: 8px 0;
+    }
+
+    .tag {
+      font-size: .8rem;
+      letter-spacing: .12em;
+      color: #9bbaff;
+      font-weight: 700;
+    }
+
+    .grid,
+    .formgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e3e8f1;
+      border-radius: 15px;
+      padding: 20px;
+    }
+
+    .metric {
+      font-size: 2rem;
+      font-weight: 750;
+    }
+
+    .muted {
+      color: #657188;
+      line-height: 1.55;
+    }
+
+    .links a {
+      color: #b9ccff;
+      margin-right: 18px;
+    }
+
+    section {
+      margin: 24px 0;
+    }
+
+    label {
+      font-size: .85rem;
+      font-weight: 650;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      padding: 11px;
+      border: 1px solid #cfd7e5;
+      border-radius: 9px;
+    }
+
+    button {
+      margin-top: 16px;
+      background: #315ddc;
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      padding: 12px 18px;
+      font-weight: 700;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      background: #101a30;
+      color: #e8efff;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px;
+      color: #6b7588;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="tag">TEAM ALT-F4 · P4AI</div>
+    <h1>Project 2 — Exoplanet Classification</h1>
+    <p>A scikit-learn pipeline for classifying exoplanets into two radius-based size categories.</p>
+    <div class="links">
+      <a href="https://github.com/AshesReformed/altf4-exoplanet-ml-pipeline">Project 1</a>
+      <a href="https://github.com/">GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Project overview</h2>
+      <p class="muted">
+        The model predicts one of two planetary size categories using planetary and host-star measurements.
+        The categories use a 2.0 Earth-radius threshold and do not confirm planetary composition.
+        Radius is excluded from model inputs because it defines the target.
+      </p>
+    </section>
+
+    <section>
+      <h2>Results</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="muted">Test accuracy</div>
+          <div class="metric">0.773</div>
+        </article>
+        <article class="card">
+          <div class="muted">Small-size F1</div>
+          <div class="metric">0.690</div>
+        </article>
+        <article class="card">
+          <div class="muted">ROC-AUC</div>
+          <div class="metric">0.857</div>
+        </article>
+        <article class="card">
+          <div class="muted">Best CV F1</div>
+          <div class="metric">0.667</div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Workflow</h2>
+      <div class="grid">
+        <article class="card">
+          <b>1. Prepare</b>
+          <p class="muted">Load transit planets from the Project 1 SQLite database.</p>
+        </article>
+        <article class="card">
+          <b>2. Train</b>
+          <p class="muted">Compare Logistic Regression and Random Forest using grouped cross-validation.</p>
+        </article>
+        <article class="card">
+          <b>3. Evaluate</b>
+          <p class="muted">Evaluate the selected model on held-out host stars.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Try a prediction</h2>
+      <p class="muted">
+        Enter the nine model input measurements. Leave unknown values blank; the model preprocessing handles missing values.
+      </p>
+      <form id="predict-form">
+        <div class="formgrid">
+          <label>Planet mass (Earth masses)<input name="pl_bmasse" type="number" step="any" placeholder="Optional"></label>
+          <label>Orbital period (days)<input name="pl_orbper" type="number" step="any" placeholder="Optional"></label>
+          <label>Semi-major axis (AU)<input name="pl_orbsmax" type="number" step="any" placeholder="Optional"></label>
+          <label>Insolation flux<input name="pl_insol" type="number" step="any" placeholder="Optional"></label>
+          <label>Equilibrium temperature (K)<input name="pl_eqt" type="number" step="any" placeholder="Optional"></label>
+          <label>Star temperature (K)<input name="st_teff" type="number" step="any" placeholder="Optional"></label>
+          <label>Star radius (solar radii)<input name="st_rad" type="number" step="any" placeholder="Optional"></label>
+          <label>Star mass (solar masses)<input name="st_mass" type="number" step="any" placeholder="Optional"></label>
+          <label>Star metallicity<input name="st_met" type="number" step="any" placeholder="Optional"></label>
+        </div>
+        <button type="submit">Predict size category</button>
+      </form>
+      <pre id="result">Prediction will appear here.</pre>
+    </section>
+  </main>
+
+  <footer>ALT-F4 · Exoplanet Size Classification · P4AI</footer>
+
+  <script>
+    document.getElementById('predict-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const values = {};
+      for (const [k, v] of new FormData(e.target)) {
+        values[k] = v === '' ? null : Number(v);
+      }
+
+      const o = document.getElementById('result');
+      o.textContent = 'Running...';
+
+      try {
+        const r = await fetch('/api/predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(values)
+        });
+        o.textContent = JSON.stringify(await r.json(), null, 2);
+      } catch (err) {
+        o.textContent = 'Prediction service unavailable.';
+      }
+    });
+  </script>
+</body>
+</html>
