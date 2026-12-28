@@ -1,0 +1,32 @@
+{
+  "model": "RandomForestClassifier",
+  "target_column": "is_terrestrial",
+  "positive_class": "small_size",
+  "positive_class_value": 1,
+  "feature_columns": [
+    "pl_bmasse",
+    "pl_orbper",
+    "pl_orbsmax",
+    "pl_insol",
+    "pl_eqt",
+    "st_teff",
+    "st_rad",
+    "st_mass",
+    "st_met"
+  ],
+  "training_discovery_method": "Transit",
+  "group_column": "hostname",
+  "cross_validation": "StratifiedGroupKFold",
+  "cv_folds": 5,
+  "selection_metric": "f1",
+  "best_cv_f1": 0.6666409128265279,
+  "best_parameters": {
+    "classifier": "RandomForestClassifier",
+    "classifier__max_depth": 10,
+    "classifier__max_features": "sqrt",
+    "classifier__n_estimators": 100
+  },
+  "random_state": 42,
+  "scikit_learn_version": "1.8.0",
+  "pandas_version": "2.2.3"
+}
